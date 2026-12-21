@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OMA S_mo_136781: Ratio-Sorted Prefix Optimizer for Power-Denominator Objectives"
+  description: >-
+    Self-contained Lean 4 / Mathlib formalization proving that for any finite family of positive pairs (a_i, b_i) and 0 < γ < 1, there exists a nonempty maximizing subset S of (∑_{i∈S} a_i) / (∑_{i∈S} b_i)^γ that is a ratio-sorted prefix (a_j / b_j ≤ a_i / b_i for all i ∈ S, j ∉ S).
+  authors:
+    - "Drew Garman (@idirectships)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Drew Garman (@idirectships)"
+
+classification:
+  arxiv: ["math.OC", "math.CO"]
+  msc2020: ["90C27", "26D15"]
+
+sources:
+  - title: "Ratio-Sorted Prefix Optimizer for Power-Denominator Objectives (MathOverflow #136781)"
+    type: "website"
+    location: "https://mathoverflow.net/questions/136781"
+    relationship: "formalizes"
+    note: "Mathematical statement formalized as OMA.S_mo_136781.main."
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves OMA.S_mo_136781.main completely with zero sorries, zero native_decide, and only
+    standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4.35.0 kernel and Mathlib"
+  notes: >-
+    Theorem statement reproduces OMA.S_mo_136781.main verbatim; proof is machine-checked by
+    Lean 4.35.0 kernel under lake --wfail build.
+
+fidelity:
+  divergences: "None. Exact signature match to OMA.S_mo_136781.main."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified zero warnings/errors under lake --wfail build OMA136781 Solution, exact type match
+    between Challenge and Solution, and #print axioms strictly [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "OMA.S_mo_136781"
+  statements:
+    - source: "MathOverflow #136781 / OMA S_mo_136781.main"
+      lean: "OMA.S_mo_136781.main"
+      module: "OMA136781"
+      status: "proved"
+      note: "Uses `Finset.exists_max_image` and strict concavity `(1 + t)^γ < 1 + γ t` (proved via `strictConvexOn_exp`) to show any global maximizer S satisfies `a j / b j < γ (A / B) < a i / b i` for all `i ∈ S`, `j ∉ S`."
+
+acknowledgements: "Built with Lean 4 and Mathlib."
